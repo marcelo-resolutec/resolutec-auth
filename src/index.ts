@@ -53,6 +53,11 @@ export interface UsuarioResolutec {
   lojas: string[] | "todas";
   /** Permissões do usuário neste app ("app" ou "app.nivel"). */
   permissoes: string[];
+  /**
+   * Endereço da foto de perfil no portal, para usar em <img src>; null = sem foto. Só abre no navegador
+   * de quem está logado no portal, então trate o onError do <img> mostrando as iniciais.
+   */
+  fotoUrl: string | null;
   /** Quando o token vence (ms desde 1970). */
   expiraEm: number;
 }
@@ -312,6 +317,7 @@ export function criarAuth(config: ConfigAuth) {
       empresa: typeof claims.empresa === "string" ? claims.empresa : null,
       lojas: claims.lojas === "todas" ? "todas" : Array.isArray(claims.lojas) ? claims.lojas.map(String) : [],
       permissoes: Array.isArray(claims.permissoes) ? claims.permissoes.map(String) : [],
+      fotoUrl: typeof claims.foto_url === "string" && claims.foto_url ? claims.foto_url : null,
       expiraEm: Number(claims.exp) * 1000,
     };
   }

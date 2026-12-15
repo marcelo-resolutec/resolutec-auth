@@ -242,6 +242,7 @@ export function criarAuth(config) {
             empresa: typeof claims.empresa === "string" ? claims.empresa : null,
             lojas: claims.lojas === "todas" ? "todas" : Array.isArray(claims.lojas) ? claims.lojas.map(String) : [],
             permissoes: Array.isArray(claims.permissoes) ? claims.permissoes.map(String) : [],
+            fotoUrl: typeof claims.foto_url === "string" && claims.foto_url ? claims.foto_url : null,
             expiraEm: Number(claims.exp) * 1000,
         };
     }

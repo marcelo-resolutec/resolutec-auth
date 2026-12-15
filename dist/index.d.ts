@@ -49,6 +49,11 @@ export interface UsuarioResolutec {
     lojas: string[] | "todas";
     /** Permissões do usuário neste app ("app" ou "app.nivel"). */
     permissoes: string[];
+    /**
+     * Endereço da foto de perfil no portal, para usar em <img src>; null = sem foto. Só abre no navegador
+     * de quem está logado no portal, então trate o onError do <img> mostrando as iniciais.
+     */
+    fotoUrl: string | null;
     /** Quando o token vence (ms desde 1970). */
     expiraEm: number;
 }

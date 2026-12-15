@@ -27,7 +27,7 @@ Trocar `<…>` e colar no chat do Creator (modo **Local Agent**):
 ```text
 Crie o app <nome> (React + Vite + TypeScript, backend no middleware do Vite, como o portal).
 Login: use o pacote @resolutec/auth (leia o README em https://github.com/marcelo-resolutec/resolutec-auth).
-- package.json: "@resolutec/auth": "https://github.com/marcelo-resolutec/resolutec-auth/archive/refs/tags/v1.2.1.tar.gz"
+- package.json: "@resolutec/auth": "https://github.com/marcelo-resolutec/resolutec-auth/archive/refs/tags/v1.3.0.tar.gz"
 - Trave "@swc/core": "1.16.2" em "overrides" E em "pnpm.overrides".
 - No middleware: todas as rotas /api/* (GET e POST) passam primeiro por auth.rotas(req, res);
   as rotas do app usam auth.exigirUsuario(req, res) e pode(usuario, "<id>.<nível>").
@@ -108,7 +108,18 @@ com `SSO_CLIENT_SECRET` e busca a chave em `/api/sso/jwks`) — só onde o app a
 ## O que vem no token
 
 `sub` (id do usuário), `name`, `email`, `username`, `role`, `empresa_id`, `empresa` (nome),
-`lojas` (lista de lojas ou `"todas"`) e `permissoes` (só as deste app). Validade: 15 min.
+`lojas` (lista de lojas ou `"todas"`), `permissoes` (só as deste app) e `foto_url` (endereço da foto de
+perfil; não vem para quem não tem). Validade: 15 min.
+
+### Foto do usuário
+
+`usuario.fotoUrl` (também no `/api/auth/me`) é o endereço da foto, ou `null`. Use direto no `<img src>`:
+
+- **Sempre** tenha as iniciais de reserva, no `null` e no `onError` do `<img>`: a foto só abre com a sessão do
+  portal valendo, e o endereço muda quando a pessoa troca a foto (o novo vem na próxima renovação, até 15 min).
+- Não busque com `fetch` nem pelo servidor do app, e não guarde o endereço no banco.
+- Em `http://localhost` a foto não abre (o navegador não manda a sessão do portal): aparecem as iniciais.
+- É a foto de quem está logado; não há endereço para a foto de outros usuários.
 
 ## Instalar
 
@@ -117,7 +128,7 @@ Repositório **público**, versão por tag (o `dist/` vai no repositório, já c
 
 ```json
 "dependencies": {
-  "@resolutec/auth": "https://github.com/marcelo-resolutec/resolutec-auth/archive/refs/tags/v1.2.1.tar.gz"
+  "@resolutec/auth": "https://github.com/marcelo-resolutec/resolutec-auth/archive/refs/tags/v1.3.0.tar.gz"
 },
 "overrides": { "@swc/core": "1.16.2" },
 "pnpm": { "overrides": { "@swc/core": "1.16.2" } }
@@ -167,6 +178,7 @@ No front: chamar `/api/auth/me`; se vier **401**, ir para
 | 1.1.0 | redireciona pelo navegador (200 + HTML); página de erro |
 | 1.2.0 | **modo token** (`SSO_PUBLIC_KEY`): token pelo navegador, sem chamada do app ao portal |
 | 1.2.1 | "Sair deste app" mostra a página "Você saiu deste app" (antes voltava para `/` e o app entrava de novo sozinho pelo portal) |
+| 1.3.0 | `fotoUrl` em `UsuarioResolutec`: endereço da foto de perfil no portal (`null` sem foto) |
 
 ## Publicar uma versão
 
